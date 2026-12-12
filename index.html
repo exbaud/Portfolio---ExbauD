@@ -64,9 +64,13 @@
         }
 
         function applyConsent(value) {
-          window.gtag('consent', 'update', {
-            analytics_storage: value === 'granted' ? 'granted' : 'denied',
-          });
+          if (typeof window.gtag === 'function') {
+            try {
+              window.gtag('consent', 'update', {
+                analytics_storage: value === 'granted' ? 'granted' : 'denied',
+              });
+            } catch (e) {}
+          }
           try {
             window.localStorage.setItem(STORAGE_KEY, value);
           } catch (e) {}
@@ -103,12 +107,12 @@
           decline.style.cssText =
             'padding:6px 18px;border:1px solid #2777FF;border-radius:6px;background:transparent;color:#E8EDF5;font:inherit;cursor:pointer;';
           accept.addEventListener('click', function () {
-            applyConsent('granted');
             closeBanner();
+            applyConsent('granted');
           });
           decline.addEventListener('click', function () {
-            applyConsent('denied');
             closeBanner();
+            applyConsent('denied');
           });
           banner.appendChild(text);
           banner.appendChild(accept);
@@ -132,6 +136,12 @@
         } else {
           openBanner();
         }
+
+        window.addEventListener('pageshow', function (event) {
+          if (event.persisted && (readConsent() === 'granted' || readConsent() === 'denied')) {
+            closeBanner();
+          }
+        });
       })();
     </script>
   </body>
