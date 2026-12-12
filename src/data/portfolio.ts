@@ -388,7 +388,7 @@ export const portfolioData: PortfolioContent = {
       {
         id: 'privacy',
         heading: 'Cookies & Tracking',
-        body: 'This website uses Google Analytics (loaded via Google Tag Manager) solely to measure anonymous traffic statistics. Measurement stays disabled until you accept the cookie banner; you can change your choice at any time with the cookie button in the bottom-left corner. Data may be processed by Google as described in Google\'s Privacy Policy (policies.google.com/privacy).',
+        body: 'This website uses two measurement tools. Google Analytics (G-JSC008RQ73) sets cookies and only runs after you accept the cookie banner; you can change your choice at any time with the cookie button in the bottom-left corner. Cloudflare Web Analytics is a cookieless tool that counts visits anonymously without storing cookies or personal data. Data may be processed by Google (policies.google.com/privacy) and Cloudflare (cloudflare.com/privacypolicy).',
       },
       {
         id: 'framework',
