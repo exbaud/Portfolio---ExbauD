@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-matte: #0b0d10;
+    --bg-panel: #12161c;
+    --pcb-green: #0d2818;
+    --pcb-green-bright: #164429;
+    --copper: #c87a3e;
+    --copper-bright: #e0985d;
+    --kali-blue: #2777ff;
+    --text-main: #e8edf5;
+    --text-muted: #9aa7b8;
+    --border-hairline: #232a35;
+  }
+
+  html,
+  body {
+    font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    background-color: #0b0d10;
+    color: #e8edf5;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Chakra Petch", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2777ff;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle circuit board hairline pattern without blobs or gradients */
+.pcb-trace-grid {
+  background-color: #0d2818;
+  background-image:
+    linear-gradient(to right, rgba(200, 122, 62, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 122, 62, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
