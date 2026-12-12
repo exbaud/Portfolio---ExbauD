@@ -388,7 +388,7 @@ export const portfolioData: PortfolioContent = {
       {
         id: 'privacy',
         heading: 'Cookies & Tracking',
-        body: 'This website uses Google Analytics (G-JSC008RQ73) solely to measure traffic statistics. Measurement stays disabled until you accept the cookie banner; you can change your choice at any time with the cookie button in the bottom-left corner. Data may be processed by Google as described in Google\'s Privacy Policy (policies.google.com/privacy).',
+        body: 'This website uses two measurement tools. Microsoft Clarity (cookieless) counts visits anonymously without storing cookies or personal data. Google Analytics (G-JSC008RQ73) sets cookies and only runs after you accept the cookie banner; you can change your choice at any time with the cookie button in the bottom-left corner. Data may be processed by Microsoft (privacy.microsoft.com/privacystatement) and Google (policies.google.com/privacy).',
       },
       {
         id: 'framework',
