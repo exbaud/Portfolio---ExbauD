@@ -19,7 +19,7 @@ test('generateVCard includes required UTF-8 vCard 3.0 fields and omits phone num
   assert.ok(vcf.includes('URL;TYPE=Portfolio:https://exbaud.github.io/'));
   assert.ok(vcf.includes('URL;TYPE=GitHub:https://github.com/exbaud'));
   assert.ok(
-    vcf.includes('URL;TYPE=LinkedIn:https://www.linkedin.com/in/exaucé-gbaguidi-a2053a446')
+    vcf.includes('URL;TYPE=LinkedIn:https://bj.linkedin.com/in/exauc%C3%A9-gbaguidi-a2053a446')
   );
   assert.equal(/\bTEL\b/i.test(vcf), false, 'vCard must not include any phone number field');
 });

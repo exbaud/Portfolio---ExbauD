@@ -13,7 +13,7 @@ export const portfolioData: PortfolioContent = {
     email: 'exaucegbaguidi@gmail.com',
     portfolioUrl: 'https://exbaud.github.io/',
     githubUrl: 'https://github.com/exbaud',
-    linkedinUrl: 'https://www.linkedin.com/in/exaucé-gbaguidi-a2053a446',
+    linkedinUrl: 'https://bj.linkedin.com/in/exauc%C3%A9-gbaguidi-a2053a446',
     whatsappHandle: '@exbaud',
     expertise: [
       'Cybersecurity',
@@ -338,7 +338,7 @@ export const portfolioData: PortfolioContent = {
       id: 'linkedin',
       label: 'LinkedIn',
       displayValue: 'linkedin.com/in/exaucé-gbaguidi-a2053a446',
-      href: 'https://www.linkedin.com/in/exaucé-gbaguidi-a2053a446',
+      href: 'https://bj.linkedin.com/in/exauc%C3%A9-gbaguidi-a2053a446',
       actionType: 'link',
     },
     {
