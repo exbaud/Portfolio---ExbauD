@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+      });
+    </script>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-TGVZTS7C');
+    </script>
+    <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -31,7 +58,100 @@
     <meta name="theme-color" content="#0B0D10" />
   </head>
   <body class="bg-[#0B0D10] text-[#E8EDF5] antialiased selection:bg-[#2777FF]/30 selection:text-white">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-TGVZTS7C"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var STORAGE_KEY = 'exbaud-ga-consent';
+
+        function readConsent() {
+          try {
+            return window.localStorage.getItem(STORAGE_KEY);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function applyConsent(value) {
+          window.gtag('consent', 'update', {
+            analytics_storage: value === 'granted' ? 'granted' : 'denied',
+          });
+          try {
+            window.localStorage.setItem(STORAGE_KEY, value);
+          } catch (e) {}
+        }
+
+        var banner = null;
+
+        function closeBanner() {
+          if (banner && banner.parentNode) {
+            banner.parentNode.removeChild(banner);
+            banner = null;
+          }
+        }
+
+        function openBanner() {
+          if (banner) return;
+          banner = document.createElement('div');
+          banner.setAttribute('role', 'dialog');
+          banner.setAttribute('aria-label', 'Cookie consent');
+          banner.style.cssText =
+            'position:fixed;bottom:0;left:0;right:0;z-index:9999;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:14px 20px;background:#0B0D10;border-top:1px solid #2777FF;color:#E8EDF5;font-family:monospace;font-size:14px;line-height:1.4;';
+          var text = document.createElement('span');
+          text.style.cssText = 'max-width:560px;';
+          text.textContent =
+            'This site uses Google Analytics cookies to measure traffic. Accept?';
+          var accept = document.createElement('button');
+          accept.type = 'button';
+          accept.textContent = 'Accept';
+          accept.style.cssText =
+            'padding:6px 18px;border:1px solid #2777FF;border-radius:6px;background:#2777FF;color:#fff;font:inherit;cursor:pointer;';
+          var decline = document.createElement('button');
+          decline.type = 'button';
+          decline.textContent = 'Decline';
+          decline.style.cssText =
+            'padding:6px 18px;border:1px solid #2777FF;border-radius:6px;background:transparent;color:#E8EDF5;font:inherit;cursor:pointer;';
+          accept.addEventListener('click', function () {
+            applyConsent('granted');
+            closeBanner();
+          });
+          decline.addEventListener('click', function () {
+            applyConsent('denied');
+            closeBanner();
+          });
+          banner.appendChild(text);
+          banner.appendChild(accept);
+          banner.appendChild(decline);
+          document.body.appendChild(banner);
+        }
+
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.title = 'Cookie settings';
+        toggle.setAttribute('aria-label', 'Cookie settings');
+        toggle.textContent = '🍪';
+        toggle.style.cssText =
+          'position:fixed;bottom:14px;left:14px;z-index:9998;padding:6px 8px;border:1px solid #2777FF;border-radius:6px;background:#0B0D10;font-size:14px;cursor:pointer;';
+        toggle.addEventListener('click', openBanner);
+        document.body.appendChild(toggle);
+
+        var stored = readConsent();
+        if (stored === 'granted' || stored === 'denied') {
+          applyConsent(stored);
+        } else {
+          openBanner();
+        }
+      })();
+    </script>
   </body>
 </html>
